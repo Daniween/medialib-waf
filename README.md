@@ -11,9 +11,9 @@ Application PHP **volontairement vulnérable** de la séance 7 (WAF et ModSecuri
 | `sql/medialib.sql` | base `medialib` (livres, adhérents, avis) et compte applicatif `web`, chargée au premier démarrage |
 | `www/catalogue.php` | recherche dans le catalogue : injection SQL, XSS |
 | `www/couverture.php` | fiche de couverture : traversée de chemin |
-| `www/api/avis.php` | API JSON de dépôt d'avis (code correct) |
+| `www/api/avis.php` | API JSON de dépôt d'avis |
 | `www/couvertures/` | fiches de couverture |
-| `waf/` | vos règles ModSecurity (vide au départ) |
+| `waf/` | vos règles ModSecurity |
 
 ## Démarrer
 
@@ -38,4 +38,4 @@ docker compose down -v            # supprime les conteneurs ET la base
 docker compose up -d
 ```
 
-Cela remet la base et la configuration du WAF à leur état de départ. Les dossiers `www/` et `waf/` sont sur votre poste : ils ne sont **pas** remis à zéro (les restaurer avec `git restore www waf`).
+Cela remet la base et la configuration du WAF à leur état de départ. Les dossiers `www/` et `waf/` sont sur votre poste : ils ne sont **pas** remis à zéro.
