@@ -1,0 +1,30 @@
+name: medialib-waf
+
+services:
+  web:
+    build: ./web
+    image: medialib-waf-web
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./www:/var/www/html
+      - ./waf:/etc/modsecurity/medialib
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: Root-Medialib-2026
+    volumes:
+      - ./sql:/docker-entrypoint-initdb.d:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db-data:
